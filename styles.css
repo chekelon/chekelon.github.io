@@ -104,10 +104,23 @@ h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:.3rem 0 .4rem}
 .float{position:absolute;padding:.45rem .9rem;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);
   font-family:var(--font-mono);font-size:.82rem;white-space:nowrap;animation:float 6s ease-in-out infinite}
 .float::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem;vertical-align:1px}
-.f1{top:8%;left:-12%}.f1::before{background:var(--android)}
-.f2{bottom:14%;right:-10%;animation-delay:-2s}.f2::before{background:var(--flutter)}
-.f3{bottom:-2%;left:4%;animation-delay:-4s}.f3::before{background:var(--accent)}
+/* Las etiquetas se turnan: f1-f3 se ven primero y f4-f6 aparecen en su lugar (ciclo de 10s) */
+.f1,.f4{top:8%;left:-12%}
+.f2,.f5{bottom:14%;right:-10%}
+.f3,.f6{bottom:-2%;left:4%}
+.f1,.f2,.f3{animation:float 6s ease-in-out infinite,swap-out 10s ease-in-out infinite}
+.f4,.f5,.f6{animation:float 6s ease-in-out infinite,swap-in 10s ease-in-out infinite}
+.f2,.f5{animation-delay:-2s,0s}
+.f3,.f6{animation-delay:-4s,0s}
+.f1::before{background:var(--android)}
+.f2::before{background:var(--flutter)}
+.f3::before{background:var(--accent)}
+.f4::before{background:var(--backend)}
+.f5::before{background:#a179dc}
+.f6::before{background:var(--accent-2)}
 @keyframes float{50%{transform:translateY(-12px)}}
+@keyframes swap-out{0%,42%{opacity:1;scale:1}50%,92%{opacity:0;scale:.85}100%{opacity:1;scale:1}}
+@keyframes swap-in{0%,42%{opacity:0;scale:.85}50%,92%{opacity:1;scale:1}100%{opacity:0;scale:.85}}
 
 .scroll-hint{position:absolute;bottom:1.2rem;left:50%;translate:-50% 0;width:26px;height:42px;border:2px solid var(--border);border-radius:14px}
 .scroll-hint span{position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--accent);animation:scroll 1.8s infinite}
@@ -123,7 +136,16 @@ h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:.3rem 0 .4rem}
 .mini-card h3{margin:0 0 .15rem;font-size:1.05rem}
 .mini-card p{margin:0;color:var(--muted);font-size:.93rem}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.about-intro{font-size:1.2rem!important;color:var(--text)!important}
+.sectors{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;list-style:none;padding:0;margin:0 0 1.3rem}
+.sectors li{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-weight:500;font-size:.95rem;transition:border-color .2s,transform .2s}
+.sectors li:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sectors span{font-size:1.2rem}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.4rem 0 0}
+.facts li{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .85rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.88rem;color:var(--muted)}
+.about-side{display:grid;gap:1rem}
+.side-title{margin:.8rem 0 0;font-size:.85rem;font-family:var(--font-mono);font-weight:500;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .stat{padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-align:center}
 .stat b{display:block;font-family:var(--font-head);font-size:1.9rem;line-height:1.2}
 .stat span{display:block;color:var(--muted);font-size:.85rem;line-height:1.4;margin-top:.2rem}
@@ -227,10 +249,9 @@ footer p{margin:0}
   .photo-ring{width:min(240px,60vw)}
   .lead{margin-inline:auto}
   .actions,.socials{justify-content:center}
-  .f1{left:-18%}.f2{right:-18%}
+  .f1,.f4{left:-18%}.f2,.f5{right:-18%}
   .about{grid-template-columns:1fr}
   .scroll-hint{display:none}
-  .stats{text-align:center}
 }
 @media(max-width:960px){
   .burger{display:inline-block}
@@ -240,13 +261,14 @@ footer p{margin:0}
 }
 @media(max-width:720px){
   section{padding:4rem 0}
-  .f3{display:none}
+  .f3,.f6{display:none}
   footer{justify-content:center;text-align:center}
 }
-@media(max-width:420px){.logo-text{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+@media(max-width:420px){.logo-text{display:none}.grid{grid-template-columns:1fr}.sectors{grid-template-columns:1fr}}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none}
+  .f4,.f5,.f6{display:none}
 }
