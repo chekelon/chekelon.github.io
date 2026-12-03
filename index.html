@@ -3,14 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chekelon · Desarrollador de Software</title>
-  <meta name="description" content="Portfolio de desarrollador móvil: Android (Kotlin) y Flutter.">
+  <title>Ezequiel Rodriguez · Desarrollador Móvil Android y Flutter</title>
+  <meta name="description" content="Portafolio de Ezequiel Rodriguez Esparza, desarrollador móvil: apps Android nativas con Kotlin y apps multiplataforma con Flutter.">
+  <meta name="theme-color" content="#0a0f1f">
+
+  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, etc.). Cambia la URL si publicas en otro dominio. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ezequiel Rodriguez · Desarrollador Móvil">
+  <meta property="og:description" content="Apps Android nativas con Kotlin y multiplataforma con Flutter.">
+  <meta property="og:url" content="https://chekelon.github.io/">
+  <meta property="og:image" content="https://chekelon.github.io/assets/foto.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c8cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='white'%3EER%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <!-- Aplica el tema antes de pintar para evitar parpadeo -->
+  <script>
+    (function () {
+      var r = document.documentElement, t = null;
+      r.classList.add("js");
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      r.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+
   <header class="nav">
-    <a class="logo" href="#inicio">Ezequiel Rodriguez Dev Portafolio</a>
+    <a class="logo" href="#inicio" aria-label="Ir al inicio">
+      <span class="logo-mark">ER</span>
+      <span class="logo-text">Ezequiel<span class="grad-text">.dev</span></span>
+    </a>
     <nav id="menu" aria-label="Principal">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#habilidades">Habilidades</a>
@@ -18,46 +49,117 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <button id="theme" class="icon-btn" aria-label="Cambiar tema">🌙</button>
-    <button id="burger" class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button id="burger" class="icon-btn burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
   </header>
 
   <main>
+    <!-- ============ INICIO ============ -->
     <section id="inicio" class="hero">
-      <p class="eyebrow">Hola, soy</p>
-      <h1>Ezequiel Rodriguez Esparza<span class="dot">.</span></h1>
-      <p class="lead">Desarrollador móvil. Construyo apps <strong>Android</strong> con Kotlin y apps multiplataforma con <strong>Flutter</strong>.</p>
-      <div class="actions">
-        <a class="btn primary" href="#proyectos">Ver proyectos</a>
-        <a class="btn" href="#contacto">Contáctame</a>
+      <div class="hero-text">
+        <span class="badge"><span class="pulse"></span>Abierto a nuevas oportunidades</span>
+        <p class="eyebrow">Hola, soy</p>
+        <h1>Ezequiel Rodriguez Esparza<span class="dot">.</span></h1>
+        <p class="role">Desarrollador <span class="typed grad-text" id="typed">móvil</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead">Construyo apps <strong>Android</strong> nativas con Kotlin y apps multiplataforma con <strong>Flutter</strong>, con código limpio, mantenible y pensado para crecer.</p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#contacto">Contáctame</a>
+          <!-- Cuando tengas tu CV en PDF, guárdalo como assets/cv.pdf y descomenta esta línea:
+          <a class="btn" href="assets/cv.pdf" download>Descargar CV</a> -->
+        </div>
+        <div class="socials">
+          <a href="https://github.com/chekelon" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ezequiel-rodriguez-esparza-b5709589" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </a>
+          <a href="mailto:chekelon@gmail.com" aria-label="Correo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-ring">
+          <img src="assets/foto.jpg" alt="Foto de Ezequiel Rodriguez Esparza" width="460" height="460">
+        </div>
+        <span class="float f1">Kotlin</span>
+        <span class="float f2">Flutter</span>
+        <span class="float f3">Jetpack Compose</span>
+      </div>
+
+      <a class="scroll-hint" href="#sobre-mi" aria-label="Ir a Sobre mí"><span></span></a>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="reveal">
+      <div class="section-head"><span class="num">01</span><h2>Sobre mí</h2></div>
+      <div class="about">
+        <div class="about-text">
+          <!-- ✏️ Personaliza estos párrafos: agrega lo que estudiaste, años de experiencia o dónde has trabajado. -->
+          <p>Soy desarrollador móvil enfocado en <strong>Android nativo con Kotlin</strong> y en apps multiplataforma con <strong>Flutter</strong>. Me gusta construir aplicaciones que se sientan rápidas y que sean fáciles de mantener: separo responsabilidades con arquitectura limpia, uso inyección de dependencias y escribo pruebas para que el código pueda crecer sin romperse.</p>
+          <p>En mis proyectos he trabajado con APIs REST, almacenamiento local, Firebase y la cámara del dispositivo. Siempre estoy aprendiendo algo nuevo, y busco proyectos y equipos donde pueda aportar y seguir creciendo.</p>
+        </div>
+        <div class="about-cards">
+          <div class="mini-card">
+            <span class="mini-icon">🤖</span>
+            <div><h3>Android nativo</h3><p>Kotlin, Jetpack Compose y MVVM.</p></div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">💙</span>
+            <div><h3>Flutter</h3><p>Una sola base de código para Android e iOS.</p></div>
+          </div>
+          <div class="mini-card">
+            <span class="mini-icon">🧱</span>
+            <div><h3>Arquitectura limpia</h3><p>Capas claras, inyección de dependencias y pruebas.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="sobre-mi" class="reveal">
-      <h2>Sobre mí</h2>
-      <p>Escribe aquí un párrafo breve sobre ti: qué estudiaste, qué te apasiona y qué tipo de proyectos buscas. Me gusta la arquitectura limpia, el código mantenible y aprender nuevas tecnologías.</p>
-    </section>
-
+    <!-- ============ HABILIDADES ============ -->
     <section id="habilidades" class="reveal">
-      <h2>Habilidades</h2>
-      <ul class="chips" id="skills"></ul>
+      <div class="section-head"><span class="num">02</span><h2>Habilidades</h2></div>
+      <div class="skills" id="skills"></div>
     </section>
 
+    <!-- ============ PROYECTOS ============ -->
     <section id="proyectos" class="reveal">
-      <h2>Proyectos</h2>
+      <div class="section-head"><span class="num">03</span><h2>Proyectos</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="filter active" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter" data-filter="android" aria-pressed="false">Android</button>
+        <button class="filter" data-filter="flutter" aria-pressed="false">Flutter</button>
+      </div>
       <div class="grid" id="projects"></div>
+      <p class="more"><a href="https://github.com/chekelon?tab=repositories" target="_blank" rel="noopener">Ver todos mis repositorios en GitHub <span aria-hidden="true">→</span></a></p>
     </section>
 
+    <!-- ============ CONTACTO ============ -->
     <section id="contacto" class="reveal">
-      <h2>Contacto</h2>
-      <p>¿Tienes una idea o una oportunidad? Escríbeme.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:tucorreo@ejemplo.com">chekelon@gmail.com</a>
-        <a class="btn" href="https://github.com/chekelon" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/ezequiel-rodriguez-esparza-b5709589" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="contact">
+        <span class="num">04 · Contacto</span>
+        <h2>¿Construimos algo juntos?</h2>
+        <p>¿Tienes una idea, un proyecto o una oportunidad? Escríbeme y te respondo pronto.</p>
+        <div class="email-row">
+          <a class="btn primary big" href="mailto:chekelon@gmail.com">chekelon@gmail.com</a>
+          <button class="btn icon-only" id="copy" aria-label="Copiar correo" data-email="chekelon@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span class="copy-label">Copiar</span>
+          </button>
+        </div>
+        <div class="actions center">
+          <a class="btn" href="https://github.com/chekelon" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/ezequiel-rodriguez-esparza-b5709589" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Ezequiel Rodriguez Esparza · Hecho con HTML, CSS y JavaScript</footer>
+  <footer>
+    <p>© <span id="year"></span> Ezequiel Rodriguez Esparza · Hecho con HTML, CSS y JavaScript</p>
+    <a href="#inicio" class="to-top">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>
