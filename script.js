@@ -1,16 +1,63 @@
 // ====== EDITA AQUÍ TUS DATOS ======
 const skillGroups = [
-  { title: "Android", icon: "🤖", color: "var(--android)",
-    items: ["Kotlin", "Jetpack Compose", "MVVM", "Hilt", "Retrofit", "LiveData", "XmlPullParser"] },
   { title: "Flutter", icon: "💙", color: "var(--flutter)",
-    items: ["Flutter", "Dart", "BLoC", "Hive", "Clean Architecture"] },
-  { title: "Herramientas", icon: "🛠️", color: "var(--grad)",
-    items: ["Firebase", "Git", "GitHub", "Inyección de dependencias", "Testing", "APIs REST"] }
+    items: ["Flutter", "Dart", "BLoC", "Riverpod", "Get_it", "Hive", "Dio", "Http", "Equatable", "Platform Channels", "Widgets reutilizables", "Clean Architecture"] },
+  { title: "Android", icon: "🤖", color: "var(--android)",
+    items: ["Kotlin", "Jetpack Compose", "MVVM", "Dagger Hilt", "Retrofit", "Room", "DataStore", "LiveData", "JUnit", "XmlPullParser"] },
+  { title: "Firebase", icon: "🔥", color: "var(--firebase)",
+    items: ["Realtime Database", "Authentication", "Storage", "Push Notifications", "Crashlytics"] },
+  { title: "Backend y web", icon: "🔌", color: "var(--accent-2)",
+    items: ["PHP", "Laravel", "APIs REST", "C#", "SQL Server", "Docker", "JavaScript", "React", "Python"] },
+  { title: "Calidad y publicación", icon: "🚀", color: "var(--accent)",
+    items: ["Tests unitarios", "Tests de componentes", "Tests End-to-End", "Revisión de código", "App Store", "Google Play", "Huawei AppGallery"] },
+  { title: "Herramientas y metodología", icon: "🛠️", color: "var(--grad)",
+    items: ["Git", "GitHub", "Bitbucket", "GitLab", "Jira", "Scrum", "Levantamiento de requerimientos"] }
 ];
 
-// platform: "android" o "flutter" (se usa para los filtros y el color de la tarjeta)
+// Experiencia laboral (de la más reciente a la más antigua)
+const jobs = [
+  { role: "Desarrollador Móvil", company: "PeopleCloud", period: "Mar 2023 – Oct 2025",
+    points: [
+      "Migré una app de Ionic a Flutter.",
+      "Desarrollé APIs en Laravel para las apps.",
+      "Reduje el consumo de la API de Google Maps.",
+      "Creé widgets reutilizables.",
+      "Integré Firebase: notificaciones push, Storage, Crashlytics y Realtime Database.",
+      "Implementé Platform Channels para acceder a funciones nativas.",
+      "Publiqué las apps en App Store, Play Store y AppGallery."
+    ],
+    tags: ["Flutter", "Laravel", "Firebase", "Docker", "Scrum", "Jira", "Bitbucket", "Tests unitarios, de componentes y E2E"] },
+  { role: "Coordinador de Innovación", company: "SIMSA", period: "2022 – 2023",
+    points: [
+      "Levanté los requerimientos de nuevos proyectos.",
+      "Revisé el código del equipo.",
+      "Gestioné las entregas y el proceso de desarrollo."
+    ],
+    tags: ["Jira", "Git"] },
+  { role: "Desarrollador Móvil", company: "SIMSA", period: "2017 – 2022",
+    points: [
+      "Desarrollé apps móviles en Flutter y les di mantenimiento en producción en Play Store, App Store y AppGallery.",
+      "Creé y mantuve APIs en PHP.",
+      "Mantuve aplicaciones de escritorio en C#."
+    ],
+    tags: ["Flutter", "PHP", "C#", "SQL Server", "Jira", "Git"] }
+];
+
+// Estudios y diplomados (del más reciente al más antiguo)
+// type: "Título", "Diplomado", "Curso" o "Certificación"
+// link: opcional, por ejemplo la URL de un certificado
+const studies = [
+  { type: "Título", icon: "🎓", title: "TSU en Desarrollo de Software Multiplataforma",
+    school: "Universidad Tecnológica de Torreón", year: "2022",
+    desc: "Técnico Superior Universitario enfocado en desarrollar software para distintas plataformas: móvil, web y escritorio.", link: "" }
+];
+
+// platform: "android", "flutter" o "backend" (se usa para los filtros y el color de la tarjeta)
 // img: opcional. Pon una captura en assets/ (ej. "assets/pokemon.png") y se verá dentro del teléfono.
 const projects = [
+  { title: "DeviceMetricsCloud", platform: "backend", emoji: "📡", img: "",
+    desc: "Plataforma para monitorear sensores IoT en tiempo real. Recibe lecturas por MQTT, las procesa con colas, las muestra en un dashboard con gráficas y envía alertas push con Firebase cuando un valor sale de sus umbrales. Incluye una API REST para la app móvil.",
+    tags: ["Laravel", "MQTT", "Livewire", "Firebase FCM", "API REST", "Docker"], link: "https://github.com/chekelon/DeviceMetricsCloud" },
   { title: "Pokémon App", platform: "flutter", emoji: "⚡", img: "",
     desc: "App Flutter que genera Pokémon aleatorios desde la PokéAPI y guarda tu colección local con Hive. Estructurada con Clean Architecture, inyección de dependencias y pruebas.",
     tags: ["Flutter", "BLoC", "Clean Architecture", "Hive"], link: "https://github.com/chekelon/Pokemon-app" },
@@ -42,8 +89,32 @@ $("#skills").innerHTML = skillGroups.map(g => `
     <ul class="chips">${g.items.map(s => `<li>${s}</li>`).join("")}</ul>
   </div>`).join("");
 
+// ---- Experiencia ----
+$("#jobs").innerHTML = jobs.map(j => `
+  <article class="job">
+    <div class="job-head">
+      <h3>${j.role} <span class="company">· ${j.company}</span></h3>
+      <span class="period">${j.period}</span>
+    </div>
+    <ul>${j.points.map(p => `<li>${p}</li>`).join("")}</ul>
+    <div class="tags">${j.tags.map(t => `<span>${t}</span>`).join("")}</div>
+  </article>`).join("");
+
+// ---- Estudios ----
+$("#studies").innerHTML = studies.map(s => `
+  <article class="study">
+    <div class="study-top">
+      <span class="study-icon" aria-hidden="true">${s.icon}</span>
+      <span class="study-type">${s.type}</span>
+    </div>
+    <h3>${s.title}</h3>
+    <p class="school">${s.school} <span class="period">· ${s.year}</span></p>
+    ${s.desc ? `<p class="study-desc">${s.desc}</p>` : ""}
+    ${s.link ? `<a class="study-link" href="${s.link}" target="_blank" rel="noopener">Ver certificado ↗</a>` : ""}
+  </article>`).join("");
+
 // ---- Proyectos ----
-const platformName = { android: "Android", flutter: "Flutter" };
+const platformName = { android: "Android", flutter: "Flutter", backend: "Backend" };
 $("#projects").innerHTML = projects.map(p => `
   <article class="project ${p.platform}" data-platform="${p.platform}">
     <div class="preview">
